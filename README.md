@@ -112,7 +112,7 @@ cc-switch 管理的是**配置片段**，不是应用本身。
 | 字段 | 填什么 | 示例 |
 |---|---|---|
 | 名称 | 自己认得出就行 | `Leonis AI` |
-| Base URL | 网关地址 | `https://ai.svtun.cn/api` |
+| Base URL | 网关地址 | `https://ai.svtun.cn` |
 | API Key | 网关签发的 Key | `sk-xxxxxxxx` |
 | 模型（可选） | 默认模型 | `claude-sonnet-5` |
 
@@ -125,7 +125,7 @@ cc-switch 会写入 `~/.claude/settings.json`：
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://ai.svtun.cn/api",
+    "ANTHROPIC_BASE_URL": "https://ai.svtun.cn",
     "ANTHROPIC_AUTH_TOKEN": "sk-xxxxxxxx"
   }
 }
@@ -134,7 +134,7 @@ cc-switch 会写入 `~/.claude/settings.json`：
 等价于你手动执行：
 
 ```bash
-export ANTHROPIC_BASE_URL="https://ai.svtun.cn/api"
+export ANTHROPIC_BASE_URL="https://ai.svtun.cn"
 export ANTHROPIC_AUTH_TOKEN="sk-xxxxxxxx"
 ```
 
@@ -166,7 +166,7 @@ export ANTHROPIC_AUTH_TOKEN="sk-xxxxxxxx"
 | 字段 | 填什么 | 示例 |
 |---|---|---|
 | 名称 | 随意 | `Leonis AI` |
-| Base URL | 注意结尾的 `/v1` | `https://ai.svtun.cn/api/v1` |
+| Base URL | 注意结尾的 `/v1` | `https://ai.svtun.cn/v1` |
 | API Key | 网关 Key | `sk-xxxxxxxx` |
 | wire_api | 协议类型 | `responses` |
 
@@ -179,7 +179,7 @@ model_provider = "leonis"
 
 [model_providers.leonis]
 name = "Leonis AI"
-base_url = "https://ai.svtun.cn/api/v1"
+base_url = "https://ai.svtun.cn/v1"
 wire_api = "responses"
 env_key = "LEONIS_API_KEY"
 ```
@@ -215,7 +215,7 @@ Base URL：  （留空，走官方）
 
 ```
 名称：      Leonis AI
-Base URL：  https://ai.svtun.cn/api
+Base URL：  https://ai.svtun.cn
 API Key：   sk-xxxxxxxx
 说明：      按量付费，无窗口限制，同一个 Key 还能用 GPT / Gemini / Grok
 ```
@@ -312,7 +312,7 @@ alias cs-backup='cs use backup && echo "→ 备用通道"'
 # ~/.zshrc
 
 use-leonis() {
-  export ANTHROPIC_BASE_URL="https://ai.svtun.cn/api"
+  export ANTHROPIC_BASE_URL="https://ai.svtun.cn"
   export ANTHROPIC_AUTH_TOKEN="sk-xxxxxxxx"
   unset ANTHROPIC_API_KEY
   echo "→ Leonis AI"
@@ -340,7 +340,7 @@ use-leonis && claude
 
 ```bash
 # ~/.ai/leonis.env
-export ANTHROPIC_BASE_URL="https://ai.svtun.cn/api"
+export ANTHROPIC_BASE_URL="https://ai.svtun.cn"
 export ANTHROPIC_AUTH_TOKEN="sk-xxxxxxxx"
 
 # ~/.ai/backup.env
@@ -414,14 +414,14 @@ claude logout
 `wire_api` 或 `base_url` 的 `/v1` 有问题：
 
 ```toml
-base_url = "https://ai.svtun.cn/api/v1"   # ✅ Codex 要带 /v1
+base_url = "https://ai.svtun.cn/v1"   # ✅ Codex 要带 /v1
 wire_api = "responses"                     # 404 就换成 "chat"
 ```
 
 对照验证：
 
 ```bash
-curl -s https://ai.svtun.cn/api/v1/chat/completions \
+curl -s https://ai.svtun.cn/v1/chat/completions \
   -H "Authorization: Bearer $YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"gpt-5.6-sol","messages":[{"role":"user","content":"hi"}],"max_tokens":16}'
@@ -457,7 +457,7 @@ cp ~/.codex/config.toml ~/.ai-backup/
 `setx` 设置后**必须重开终端**（甚至重新登录）：
 
 ```powershell
-[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://ai.svtun.cn/api", "User")
+[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://ai.svtun.cn", "User")
 # 重开 PowerShell
 ```
 
